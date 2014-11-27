@@ -1,7 +1,9 @@
 Welcome to the system-testing wiki!
 
+Ask to be added to the skype channel DEV System Testing
 
-Client Requirements:
+
+# Client Requirements:
 * start cmd w/ config file (e.g. pyeth -C config.txt)
     * or via cli parameters (okay: py, go, cpp)
 * RPC API (todo py)
@@ -9,6 +11,26 @@ Client Requirements:
 
 
 
-Questions:
-* Do we need to alter mining percentage w/o restarting the node?
+# Questions:
 * Which clients will participate?
+
+
+# Scenarios
+## high priority
+*  network splits, segmentation
+*  latency, limited bandwidth
+*  Hashing power discrepancy (fork rate, mining pools)
+
+## middle priority
+*  percentage of nodes behind NAT
+*  clock skew
+
+## later
+*  intentional takeover, double spending
+*  spamming, ddos,
+*  resiliency wrt share of malicious nodes
+*  order of transactions
+*  injections of invalid blocks
+*  sibil attacks
+*  gas price variation
+*  blocktime variantions between 0 and unlimited
