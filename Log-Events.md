@@ -1,31 +1,35 @@
-Scope:
+###Scope and events of interest
+
 Nodes as black boxes (we don't care about their conclusions)
 The system of interacting nodes as a white box (we know/log what should and is going on)
 
 But developers might find the tool useful to get insight into their clients.
 So log whatever you want (to add interesting bits or lower the development burden).
 
-Event names maps:
+### Events
+The expected events and the format of their log records are defined below. You are free to emit additional event logs.
+
+### Attributes
+Each event has a set of expected named attributes. You can add more attributes but not less.
+
+### Event names maps
 You might want to use different event names, which align better with your modules/metaphors/whatever.
 Please add your translations to event_names_map.py
 
-Events:
-The expected event logs are defined below. You are free to emit more event logs.
-
-Attributes:
-Each event has a set of expected named attributes. You can add more attributes but not less.
-
-Understand:
+### Understand
 The log database can not efficiently do joins.
 Therefore logs need to provide as much context as is needed to make sense.
 i.e. log data is not normalized
 
-Log Format:
+### Log Format
 
 Expected log records are json dicts which map
+
 ```message_name : dict(of key value pairs)```
 
-Example: ```{'message_name': {eth_version=0, version='py', coinbase='address'}}```
+Example: 
+
+```{'message_name': {eth_version=0, version='py', coinbase='address'}}```
 
 
 To get the latest definitions see: [logging/events.py](https://github.com/ethereum/system-testing/blob/master/logging/events.py)
@@ -282,4 +286,5 @@ To get the latest definitions see: [logging/events.py](https://github.com/ethere
             "address": "hex40"
         }
     }
-]```
+]
+```
