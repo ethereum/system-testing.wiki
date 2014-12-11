@@ -31,6 +31,13 @@ Example:
 
 ```{'message_name': {eth_version=0, version='py', coinbase='address'}}```
 
+### Question
+
+Q: Timestamps are added to the log records by the log_forwarder. We could do the same with the nodeid if we are able to set it externally. 
+Q: Should we also log sync events? They could also contribute to chain switches. 
+
+
+### Definition
 
 To get the latest definitions see: [logging/events.py](https://github.com/ethereum/system-testing/blob/master/logging/events.py)
 ```
