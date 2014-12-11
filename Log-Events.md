@@ -34,7 +34,7 @@ Example:
 
 To get the latest definitions see: [logging/events.py](https://github.com/ethereum/system-testing/blob/master/logging/events.py)
 ```
-[[
+[
     {
         "notjson": {
             "logging_error": "", 
@@ -97,22 +97,6 @@ To get the latest definitions see: [logging/events.py](https://github.com/ethere
         }
     }, 
     {
-        "p2p.disconnecting.bad_block": {
-            "reason": "", 
-            "node_id": "hex128", 
-            "num_connections": 0, 
-            "remote_nodeid": "hex40"
-        }
-    }, 
-    {
-        "p2p.disconnecting.bad_tx": {
-            "reason": "", 
-            "node_id": "hex128", 
-            "num_connections": 0, 
-            "remote_nodeid": "hex40"
-        }
-    }, 
-    {
         "p2p.disconnecting.bad_protocol": {
             "reason": "", 
             "node_id": "hex128", 
@@ -137,7 +121,23 @@ To get the latest definitions see: [logging/events.py](https://github.com/ethere
         }
     }, 
     {
-        "newblock.received": {
+        "p2p.eth.disconnecting.bad_block": {
+            "reason": "", 
+            "node_id": "hex128", 
+            "num_connections": 0, 
+            "remote_nodeid": "hex40"
+        }
+    }, 
+    {
+        "p2p.eth.disconnecting.bad_tx": {
+            "reason": "", 
+            "node_id": "hex128", 
+            "num_connections": 0, 
+            "remote_nodeid": "hex40"
+        }
+    }, 
+    {
+        "eth.newblock.received": {
             "block_hash": "hex64", 
             "difficulty": 0, 
             "head": "hex64", 
@@ -147,7 +147,7 @@ To get the latest definitions see: [logging/events.py](https://github.com/ethere
         }
     }, 
     {
-        "newblock.mined": {
+        "eth.newblock.mined": {
             "block_hash": "hex64", 
             "difficulty": 0, 
             "head": "hex64", 
@@ -158,7 +158,7 @@ To get the latest definitions see: [logging/events.py](https://github.com/ethere
         }
     }, 
     {
-        "newblock.broadcasted": {
+        "eth.newblock.broadcasted": {
             "block_hash": "hex64", 
             "difficulty": 0, 
             "head": "hex64", 
@@ -168,7 +168,7 @@ To get the latest definitions see: [logging/events.py](https://github.com/ethere
         }
     }, 
     {
-        "newblock.is_known": {
+        "eth.newblock.is_known": {
             "block_hash": "hex64", 
             "difficulty": 0, 
             "head": "hex64", 
@@ -178,7 +178,7 @@ To get the latest definitions see: [logging/events.py](https://github.com/ethere
         }
     }, 
     {
-        "newblock.is_new": {
+        "eth.newblock.is_new": {
             "block_hash": "hex64", 
             "difficulty": 0, 
             "head": "hex64", 
@@ -188,7 +188,7 @@ To get the latest definitions see: [logging/events.py](https://github.com/ethere
         }
     }, 
     {
-        "newblock.missing_parent": {
+        "eth.newblock.missing_parent": {
             "block_hash": "hex64", 
             "difficulty": 0, 
             "head": "hex64", 
@@ -198,7 +198,7 @@ To get the latest definitions see: [logging/events.py](https://github.com/ethere
         }
     }, 
     {
-        "newblock.is_invalid": {
+        "eth.newblock.is_invalid": {
             "block_hash": "hex64", 
             "difficulty": 0, 
             "reason": "", 
@@ -209,7 +209,7 @@ To get the latest definitions see: [logging/events.py](https://github.com/ethere
         }
     }, 
     {
-        "newblock.chain.is_older": {
+        "eth.newblock.chain.is_older": {
             "block_hash": "hex64", 
             "difficulty": 0, 
             "head": "hex64", 
@@ -219,7 +219,7 @@ To get the latest definitions see: [logging/events.py](https://github.com/ethere
         }
     }, 
     {
-        "newblock.chain.is_current": {
+        "eth.newblock.chain.is_cannonical": {
             "block_hash": "hex64", 
             "difficulty": 0, 
             "head": "hex64", 
@@ -229,7 +229,17 @@ To get the latest definitions see: [logging/events.py](https://github.com/ethere
         }
     }, 
     {
-        "newblock.chain.switched": {
+        "eth.newblock.chain.not_cannonical": {
+            "block_hash": "hex64", 
+            "difficulty": 0, 
+            "head": "hex64", 
+            "node_id": "hex128", 
+            "prev_hash": "hex64", 
+            "number": 0
+        }
+    }, 
+    {
+        "eth.newblock.chain.switched": {
             "old_head": "hex64", 
             "block_hash": "hex64", 
             "head": "hex64", 
@@ -240,7 +250,7 @@ To get the latest definitions see: [logging/events.py](https://github.com/ethere
         }
     }, 
     {
-        "tx.created": {
+        "eth.tx.created": {
             "nonce": 0, 
             "tx_hash": "hex64", 
             "node_id": "hex128", 
@@ -250,7 +260,7 @@ To get the latest definitions see: [logging/events.py](https://github.com/ethere
         }
     }, 
     {
-        "tx.received": {
+        "eth.tx.received": {
             "nonce": 0, 
             "tx_hash": "hex64", 
             "node_id": "hex128", 
@@ -259,7 +269,7 @@ To get the latest definitions see: [logging/events.py](https://github.com/ethere
         }
     }, 
     {
-        "tx.broadcasted": {
+        "eth.tx.broadcasted": {
             "nonce": 0, 
             "tx_hash": "hex64", 
             "node_id": "hex128", 
@@ -268,7 +278,7 @@ To get the latest definitions see: [logging/events.py](https://github.com/ethere
         }
     }, 
     {
-        "tx.validated": {
+        "eth.tx.validated": {
             "nonce": 0, 
             "tx_hash": "hex64", 
             "node_id": "hex128", 
@@ -277,7 +287,7 @@ To get the latest definitions see: [logging/events.py](https://github.com/ethere
         }
     }, 
     {
-        "tx.is_invalid": {
+        "eth.tx.is_invalid": {
             "nonce": 0, 
             "tx_hash": "hex64", 
             "reason": "", 
@@ -287,5 +297,6 @@ To get the latest definitions see: [logging/events.py](https://github.com/ethere
         }
     }
 ]
+
 
 ```
