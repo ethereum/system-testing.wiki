@@ -1,3 +1,6 @@
+### Recommended Reading
+[Logging Best Practices](https://docs.google.com/a/ethdev.com/document/d/1oeW_l_YgQbR-C_7R2cKl6eYBT5N4WSMbvz0AT6hYDvA/edit?pli=1)
+
 ###Scope and events of interest
 
 Nodes as black boxes (we don't care about their conclusions)
@@ -32,278 +35,343 @@ Example:
 ```{'message_name': {eth_version=0, version='py', coinbase='address'}}```
 
 ### Question
-
-Q: Timestamps are added to the log records by the log_forwarder. We could do the same with the nodeid if we are able to set it externally. 
-Q: Should we also log sync events? They could also contribute to chain switches. 
+Q: Should we also log sync events?
 
 
 ### Definition
 
-To get the latest definitions see: [logging/events.py](https://github.com/ethereum/system-testing/blob/master/logging/events.py)
+To get the latest definitions see/run: [logging/events.py](https://github.com/ethereum/system-testing/blob/master/logging/events.py)
 ```
 [
     {
         "notjson": {
             "logging_error": "", 
-            "node_id": "hex128", 
+            "level": "debug", 
+            "guid": "hex128", 
+            "ts": "YYYY-MM-DDTHH:MM:SS.SSSSSSZ", 
             "log_line": ""
         }
     }, 
     {
         "starting": {
+            "version_string": "", 
+            "guid": "hex128", 
+            "level": "debug", 
             "coinbase": "hex40", 
-            "version": "", 
-            "node_id": "hex128", 
-            "eth_version": 0
+            "eth_version": 0, 
+            "ts": "YYYY-MM-DDTHH:MM:SS.SSSSSSZ"
         }
     }, 
     {
         "p2p.connecting": {
-            "endpoint": "host:port", 
+            "remote_id": "hex128", 
+            "remote_endpoint": "host:port", 
+            "level": "debug", 
+            "guid": "hex128", 
             "num_connections": 0, 
-            "node_id": "hex128", 
-            "remote_nodeid": "hex40"
+            "ts": "YYYY-MM-DDTHH:MM:SS.SSSSSSZ"
         }
     }, 
     {
         "p2p.connected": {
-            "node_id": "hex128", 
+            "guid": "hex128", 
             "num_connections": 0, 
-            "remote_nodeid": "hex40"
+            "remote_id": "hex128", 
+            "ts": "YYYY-MM-DDTHH:MM:SS.SSSSSSZ", 
+            "level": "debug"
         }
     }, 
     {
         "p2p.handshaked": {
             "remote_capabilities": [], 
-            "node_id": "hex128", 
+            "remote_id": "hex128", 
+            "level": "debug", 
+            "guid": "hex128", 
             "num_connections": 0, 
-            "remote_nodeid": "hex40"
+            "ts": "YYYY-MM-DDTHH:MM:SS.SSSSSSZ"
         }
     }, 
     {
         "p2p.disconnected": {
-            "node_id": "hex128", 
+            "guid": "hex128", 
             "num_connections": 0, 
-            "remote_nodeid": "hex40"
+            "remote_id": "hex128", 
+            "ts": "YYYY-MM-DDTHH:MM:SS.SSSSSSZ", 
+            "level": "debug"
         }
     }, 
     {
         "p2p.disconnecting": {
             "reason": "", 
-            "node_id": "hex128", 
+            "remote_id": "hex128", 
+            "level": "debug", 
+            "guid": "hex128", 
             "num_connections": 0, 
-            "remote_nodeid": "hex40"
+            "ts": "YYYY-MM-DDTHH:MM:SS.SSSSSSZ"
         }
     }, 
     {
         "p2p.disconnecting.bad_handshake": {
             "reason": "", 
-            "node_id": "hex128", 
+            "remote_id": "hex128", 
+            "level": "debug", 
+            "guid": "hex128", 
             "num_connections": 0, 
-            "remote_nodeid": "hex40"
+            "ts": "YYYY-MM-DDTHH:MM:SS.SSSSSSZ"
         }
     }, 
     {
         "p2p.disconnecting.bad_protocol": {
             "reason": "", 
-            "node_id": "hex128", 
+            "remote_id": "hex128", 
+            "level": "debug", 
+            "guid": "hex128", 
             "num_connections": 0, 
-            "remote_nodeid": "hex40"
+            "ts": "YYYY-MM-DDTHH:MM:SS.SSSSSSZ"
         }
     }, 
     {
         "p2p.disconnecting.reputation": {
             "reason": "", 
-            "node_id": "hex128", 
+            "remote_id": "hex128", 
+            "level": "debug", 
+            "guid": "hex128", 
             "num_connections": 0, 
-            "remote_nodeid": "hex40"
+            "ts": "YYYY-MM-DDTHH:MM:SS.SSSSSSZ"
         }
     }, 
     {
         "p2p.disconnecting.dht": {
             "reason": "", 
-            "node_id": "hex128", 
+            "remote_id": "hex128", 
+            "level": "debug", 
+            "guid": "hex128", 
             "num_connections": 0, 
-            "remote_nodeid": "hex40"
+            "ts": "YYYY-MM-DDTHH:MM:SS.SSSSSSZ"
         }
     }, 
     {
         "p2p.eth.disconnecting.bad_block": {
             "reason": "", 
-            "node_id": "hex128", 
+            "remote_id": "hex128", 
+            "level": "debug", 
+            "guid": "hex128", 
             "num_connections": 0, 
-            "remote_nodeid": "hex40"
+            "ts": "YYYY-MM-DDTHH:MM:SS.SSSSSSZ"
         }
     }, 
     {
         "p2p.eth.disconnecting.bad_tx": {
             "reason": "", 
-            "node_id": "hex128", 
+            "remote_id": "hex128", 
+            "level": "debug", 
+            "guid": "hex128", 
             "num_connections": 0, 
-            "remote_nodeid": "hex40"
-        }
-    }, 
-    {
-        "eth.newblock.received": {
-            "block_hash": "hex64", 
-            "difficulty": 0, 
-            "head": "hex64", 
-            "node_id": "hex128", 
-            "prev_hash": "hex64", 
-            "number": 0
+            "ts": "YYYY-MM-DDTHH:MM:SS.SSSSSSZ"
         }
     }, 
     {
         "eth.newblock.mined": {
+            "block_number": 0, 
+            "head_hash": "hex64", 
+            "level": "debug", 
+            "ts": "YYYY-MM-DDTHH:MM:SS.SSSSSSZ", 
             "block_hash": "hex64", 
-            "difficulty": 0, 
-            "head": "hex64", 
-            "node_id": "hex128", 
-            "hexrlp": "hexN", 
-            "prev_hash": "hex64", 
-            "number": 0
+            "block_hexrlp": "hexN", 
+            "block_difficulty": 0, 
+            "guid": "hex128", 
+            "block_prev_hash": "hex64"
         }
     }, 
     {
         "eth.newblock.broadcasted": {
+            "block_number": 0, 
+            "head_hash": "hex64", 
+            "level": "debug", 
+            "ts": "YYYY-MM-DDTHH:MM:SS.SSSSSSZ", 
             "block_hash": "hex64", 
-            "difficulty": 0, 
-            "head": "hex64", 
-            "node_id": "hex128", 
-            "prev_hash": "hex64", 
-            "number": 0
+            "block_difficulty": 0, 
+            "guid": "hex128", 
+            "block_prev_hash": "hex64"
+        }
+    }, 
+    {
+        "eth.newblock.received": {
+            "block_number": 0, 
+            "head_hash": "hex64", 
+            "level": "debug", 
+            "remote_id": "hex128", 
+            "ts": "YYYY-MM-DDTHH:MM:SS.SSSSSSZ", 
+            "block_hash": "hex64", 
+            "block_difficulty": 0, 
+            "guid": "hex128", 
+            "block_prev_hash": "hex64"
         }
     }, 
     {
         "eth.newblock.is_known": {
+            "block_number": 0, 
+            "head_hash": "hex64", 
+            "level": "debug", 
+            "remote_id": "hex128", 
+            "ts": "YYYY-MM-DDTHH:MM:SS.SSSSSSZ", 
             "block_hash": "hex64", 
-            "difficulty": 0, 
-            "head": "hex64", 
-            "node_id": "hex128", 
-            "prev_hash": "hex64", 
-            "number": 0
+            "block_difficulty": 0, 
+            "guid": "hex128", 
+            "block_prev_hash": "hex64"
         }
     }, 
     {
         "eth.newblock.is_new": {
+            "block_number": 0, 
+            "head_hash": "hex64", 
+            "level": "debug", 
+            "remote_id": "hex128", 
+            "ts": "YYYY-MM-DDTHH:MM:SS.SSSSSSZ", 
             "block_hash": "hex64", 
-            "difficulty": 0, 
-            "head": "hex64", 
-            "node_id": "hex128", 
-            "prev_hash": "hex64", 
-            "number": 0
+            "block_difficulty": 0, 
+            "guid": "hex128", 
+            "block_prev_hash": "hex64"
         }
     }, 
     {
         "eth.newblock.missing_parent": {
+            "block_number": 0, 
+            "head_hash": "hex64", 
+            "level": "debug", 
+            "remote_id": "hex128", 
+            "ts": "YYYY-MM-DDTHH:MM:SS.SSSSSSZ", 
             "block_hash": "hex64", 
-            "difficulty": 0, 
-            "head": "hex64", 
-            "node_id": "hex128", 
-            "prev_hash": "hex64", 
-            "number": 0
+            "block_difficulty": 0, 
+            "guid": "hex128", 
+            "block_prev_hash": "hex64"
         }
     }, 
     {
         "eth.newblock.is_invalid": {
+            "block_number": 0, 
+            "head_hash": "hex64", 
+            "level": "debug", 
+            "remote_id": "hex128", 
+            "ts": "YYYY-MM-DDTHH:MM:SS.SSSSSSZ", 
             "block_hash": "hex64", 
-            "difficulty": 0, 
             "reason": "", 
-            "node_id": "hex128", 
-            "prev_hash": "hex64", 
-            "head": "hex64", 
-            "number": 0
+            "block_difficulty": 0, 
+            "guid": "hex128", 
+            "block_prev_hash": "hex64"
         }
     }, 
     {
         "eth.newblock.chain.is_older": {
+            "block_number": 0, 
+            "head_hash": "hex64", 
+            "level": "debug", 
+            "remote_id": "hex128", 
+            "ts": "YYYY-MM-DDTHH:MM:SS.SSSSSSZ", 
             "block_hash": "hex64", 
-            "difficulty": 0, 
-            "head": "hex64", 
-            "node_id": "hex128", 
-            "prev_hash": "hex64", 
-            "number": 0
+            "block_difficulty": 0, 
+            "guid": "hex128", 
+            "block_prev_hash": "hex64"
         }
     }, 
     {
         "eth.newblock.chain.is_cannonical": {
+            "block_number": 0, 
+            "head_hash": "hex64", 
+            "level": "debug", 
+            "remote_id": "hex128", 
+            "ts": "YYYY-MM-DDTHH:MM:SS.SSSSSSZ", 
             "block_hash": "hex64", 
-            "difficulty": 0, 
-            "head": "hex64", 
-            "node_id": "hex128", 
-            "prev_hash": "hex64", 
-            "number": 0
+            "block_difficulty": 0, 
+            "guid": "hex128", 
+            "block_prev_hash": "hex64"
         }
     }, 
     {
         "eth.newblock.chain.not_cannonical": {
+            "block_number": 0, 
+            "head_hash": "hex64", 
+            "level": "debug", 
+            "remote_id": "hex128", 
+            "ts": "YYYY-MM-DDTHH:MM:SS.SSSSSSZ", 
             "block_hash": "hex64", 
-            "difficulty": 0, 
-            "head": "hex64", 
-            "node_id": "hex128", 
-            "prev_hash": "hex64", 
-            "number": 0
+            "block_difficulty": 0, 
+            "guid": "hex128", 
+            "block_prev_hash": "hex64"
         }
     }, 
     {
         "eth.newblock.chain.switched": {
-            "old_head": "hex64", 
+            "block_number": 0, 
+            "head_hash": "hex64", 
+            "old_head_hash": "hex64", 
+            "level": "debug", 
+            "remote_id": "hex128", 
+            "ts": "YYYY-MM-DDTHH:MM:SS.SSSSSSZ", 
             "block_hash": "hex64", 
-            "head": "hex64", 
-            "node_id": "hex128", 
-            "difficulty": 0, 
-            "prev_hash": "hex64", 
-            "number": 0
+            "block_difficulty": 0, 
+            "guid": "hex128", 
+            "block_prev_hash": "hex64"
         }
     }, 
     {
         "eth.tx.created": {
-            "nonce": 0, 
             "tx_hash": "hex64", 
-            "node_id": "hex128", 
-            "hexrlp": "hexN", 
-            "address": "hex40", 
-            "sender": "hex40"
+            "tx_sender": "hex40", 
+            "tx_address": "hex40", 
+            "level": "debug", 
+            "ts": "YYYY-MM-DDTHH:MM:SS.SSSSSSZ", 
+            "tx_hexrlp": "hexN", 
+            "tx_nonce": 0, 
+            "guid": "hex128"
         }
     }, 
     {
         "eth.tx.received": {
-            "nonce": 0, 
             "tx_hash": "hex64", 
-            "node_id": "hex128", 
-            "sender": "hex40", 
-            "address": "hex40"
+            "level": "debug", 
+            "tx_address": "hex40", 
+            "remote_id": "hex128", 
+            "ts": "YYYY-MM-DDTHH:MM:SS.SSSSSSZ", 
+            "tx_sender": "hex40", 
+            "tx_nonce": 0, 
+            "guid": "hex128"
         }
     }, 
     {
         "eth.tx.broadcasted": {
-            "nonce": 0, 
             "tx_hash": "hex64", 
-            "node_id": "hex128", 
-            "sender": "hex40", 
-            "address": "hex40"
+            "tx_sender": "hex40", 
+            "guid": "hex128", 
+            "tx_nonce": 0, 
+            "level": "debug", 
+            "tx_address": "hex40", 
+            "ts": "YYYY-MM-DDTHH:MM:SS.SSSSSSZ"
         }
     }, 
     {
         "eth.tx.validated": {
-            "nonce": 0, 
             "tx_hash": "hex64", 
-            "node_id": "hex128", 
-            "sender": "hex40", 
-            "address": "hex40"
+            "tx_sender": "hex40", 
+            "guid": "hex128", 
+            "tx_nonce": 0, 
+            "level": "debug", 
+            "tx_address": "hex40", 
+            "ts": "YYYY-MM-DDTHH:MM:SS.SSSSSSZ"
         }
     }, 
     {
         "eth.tx.is_invalid": {
-            "nonce": 0, 
             "tx_hash": "hex64", 
+            "level": "debug", 
+            "tx_address": "hex40", 
+            "ts": "YYYY-MM-DDTHH:MM:SS.SSSSSSZ", 
+            "tx_sender": "hex40", 
             "reason": "", 
-            "node_id": "hex128", 
-            "sender": "hex40", 
-            "address": "hex40"
+            "tx_nonce": 0, 
+            "guid": "hex128"
         }
     }
 ]
-
 
 ```
