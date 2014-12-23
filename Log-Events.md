@@ -44,15 +44,6 @@ To get the latest definitions see/run: [logging/events.py](https://github.com/et
 ```
 [
     {
-        "notjson": {
-            "logging_error": "", 
-            "level": "debug", 
-            "guid": "hex128", 
-            "ts": "YYYY-MM-DDTHH:MM:SS.SSSSSSZ", 
-            "log_line": ""
-        }
-    }, 
-    {
         "starting": {
             "version_string": "", 
             "guid": "hex128", 
@@ -370,6 +361,16 @@ To get the latest definitions see/run: [logging/events.py](https://github.com/et
             "reason": "", 
             "tx_nonce": 0, 
             "guid": "hex128"
+        }
+    }, 
+    {
+        "notjson": {
+            "comment": "not to be implemented by clients", 
+            "logging_error": "", 
+            "level": "debug", 
+            "guid": "hex128", 
+            "ts": "YYYY-MM-DDTHH:MM:SS.SSSSSSZ", 
+            "log_line": ""
         }
     }
 ]
