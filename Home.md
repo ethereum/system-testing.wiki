@@ -13,7 +13,7 @@ _Ask to be added to the skype channel DEV System Testing_
 * start cmd w/ config file (e.g. pyeth -C config.txt)
     * or via cli parameters (okay: py, go, cpp)
 * RPC API (todo py)
-* Structured Logging ([best practices](https://structlog.readthedocs.org/en/0.4.2/logging-best-practices.html#centralized-logging))
+* Structured Logging ([best practices](https://docs.google.com/a/ethdev.com/document/d/1oeW_l_YgQbR-C_7R2cKl6eYBT5N4WSMbvz0AT6hYDvA/edit?pli=1))
 
 
 
