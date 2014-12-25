@@ -2,12 +2,11 @@ Welcome to the system-testing wiki!
 
 _Ask to be added to the skype channel DEV System Testing_
 
-### Status
-  * Almost End-End PoC of the system (EC2, Docker, Client, Logging, Log Aggregation, Analysis)
+### Current Milestone
+  * Implementation of the prototype https://github.com/ethereum/system-testing/issues?q=is%3Aissue+milestone%3Aprototype+
 
-### Next
-  * Work on log format specification
-  * Decide on log forwarding technology
+### Current tasks
+ * https://github.com/ethereum/system-testing/labels/in%20progress
 
 # Client Requirements:
 * start cmd w/ config file (e.g. pyeth -C config.txt)
