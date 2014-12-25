@@ -22,21 +22,4 @@ _Ask to be added to the skype channel DEV System Testing_
 
 
 # Scenarios
-## high priority
-*  network splits, segmentation
-*  latency, limited bandwidth
-*  Hashing power discrepancy (fork rate, mining pools)
-
-## middle priority
-*  percentage of nodes behind NAT
-*  clock skew
-
-## later
-*  intentional takeover, double spending
-*  spamming, ddos,
-*  resiliency wrt share of malicious nodes
-*  order of transactions
-*  injections of invalid blocks
-*  sibil attacks
-*  gas price variation
-*  blocktime variantions between 0 and unlimited
+https://github.com/ethereum/system-testing/issues?q=is%3Aissue+label%3A%22test+scenario%22
