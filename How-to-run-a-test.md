@@ -7,9 +7,16 @@ TODO
 * Main Elastic Search server
 * One bootstrap node
 * x instances to host the clients
+```
+ansible-playbook launch-ec2.yml
+```
 
 # provision instances
-installs necessary updates, software, clients
+```
+ansible-playbook setup.yml
+ansible-playbook elarch.yml
+
+```
 
 # run the scenario
 TODO
@@ -18,5 +25,7 @@ TODO
 TODO
 
 # shutdown all AWS instances
-will destroy all instances
-
+* will destroy all instances
+```
+ansible-playbook terminate-ec2.yml
+```
