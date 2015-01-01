@@ -15,14 +15,19 @@ ansible-playbook launch-ec2.yml
 ```
 ansible-playbook setup.yml
 ansible-playbook elarch.yml
-
 ```
 
+you'll later need the IP printed from elarch.yml
+
+
+
 # run the scenario
-TODO
+```
+ansible-playbook scenario.yml
+```
 
 # evaluate result on elastic search server
-TODO
+http://[IP from elarch.yml output]
 
 # shutdown all AWS instances
 * will destroy all instances
