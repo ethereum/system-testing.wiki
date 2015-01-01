@@ -5,8 +5,8 @@ _Ask to be added to the skype channel DEV System Testing_
 ### Current Milestone
   * Implementation of the prototype https://github.com/ethereum/system-testing/issues?q=is%3Aissue+milestone%3Aprototype+
 
-### Current tasks
- * https://github.com/ethereum/system-testing/labels/in%20progress
+### Progress, current tasks
+ * https://waffle.io/ethereum/system-testing
 
 # Client Requirements:
 * start cmd w/ config file (e.g. pyeth -C config.txt)
