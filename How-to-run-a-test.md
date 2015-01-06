@@ -12,8 +12,11 @@ ansible-playbook launch-ec2.yml
 ```
 
 # provision instances
+defines environment for client nodes, starts a bootstrapping node, starts elastic search server 
+
 ```
 ansible-playbook setup.yml
+ansible-playbook boot.yml
 ansible-playbook elarch.yml
 ```
 
