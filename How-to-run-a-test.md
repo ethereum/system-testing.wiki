@@ -8,9 +8,10 @@
 aws_access_key_id = abcdef 
 aws_secret_access_key = ghijk
 ```
+also see [boto config](http://boto.readthedocs.org/en/latest/boto_config_tut.html)
 
 This will give you access to AWS in us-west-1 region
-test that you have access  with a boto 
+test that you have access  with a boto command
 ```
 $  list_instances --region us-west-1
 ```
