@@ -16,6 +16,8 @@ $  list_instances --region us-west-1
 You'll get an access forbidden message if credentials are wrong
 
 * create a text file `system-testing/ansible/system-testing.pem` with the private key from the credentials
+
+**Note: If multiple users are working on system-testing, the following commands will affect the setup of all users!**
  
 # Launch AWS instances on which the tests will run
 * Always includes: 
