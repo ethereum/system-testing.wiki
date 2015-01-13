@@ -11,7 +11,7 @@ each client will issues transactions, and they will succeed. After a client rest
 
 
 ## Implementation
-Nodes are deployed with Ansible. A python script takes care of mining start / stop and contract execution
+Nodes are deployed with Ansible. Only python client is deployed. A python script takes care of mining start / stop and contract execution.
 
 ## Verify expected outcome
 TODO heiko
