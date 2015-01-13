@@ -1,19 +1,17 @@
 This is an improvement over https://github.com/ethereum/system-testing/wiki/Test-Scenario:-clients-mining
 
-Needs further input.
-
 See #24
 
 ## Theoretical Scenario
 
-5 clients are deployed, start mining and then will do some random contract executions. TODO: what exactly will be done?
+5 clients are deployed, start mining and will do contract executions. Clients randomly stop and re-start mining, and do contract execution randomly
 
 ## Expected outcome
-each client will issues transactions, and they will succeed.
+each client will issues transactions, and they will succeed. After a client restarts mining, it will have the correct blockchain again.
 
 
 ## Implementation
-Done with pyethereum. A contract is installed on the blockchain (how?), the clients will start transactions (issued over Json-rpc?). How is this done via Ansible?
+Nodes are deployed with Ansible. A python script takes care of mining start / stop and contract execution
 
 ## Verify expected outcome
-TODO
+TODO heiko
