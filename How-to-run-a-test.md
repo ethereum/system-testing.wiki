@@ -1,4 +1,3 @@
-
 # Setup your AWS credentials
 
 * contact sven@ethdev.com to get credentials.
@@ -8,20 +7,16 @@
 aws_access_key_id = abcdef 
 aws_secret_access_key = ghijk
 ```
-also see [boto config](http://boto.readthedocs.org/en/latest/boto_config_tut.html)
+also see [boto config](http://boto.readthedocs.org/en/latest/boto_config_tut.html). This will give you access to AWS in us-west-1 region
 
-This will give you access to AWS in us-west-1 region
-test that you have access  with a boto command
+* test that you have access  with a boto command
 ```
 $  list_instances --region us-west-1
 ```
-You'll get an access forbidden message if the credentials are wrong
+You'll get an access forbidden message if credentials are wrong
 
-TODO more
-
-
-
-
+* create a text file `system-testing/ansible/system-testing.pem` with the private key from the credentials
+ 
 # Launch AWS instances on which the tests will run
 * Always includes: 
 * Main Elastic Search server
@@ -44,7 +39,7 @@ you'll later need the IP printed from elarch.yml
 
 
 
-# run the scenario
+# run the basic scenario
 ```
 ansible-playbook scenario.yml
 ```
@@ -55,5 +50,9 @@ http://[IP from elarch.yml output]
 # shutdown all AWS instances
 * will destroy all instances
 ```
-ansible-playbook terminate-ec2.yml
+ansible-playbook terminate-ec2-all.yml
+```
+* only reset clients, not the logging server
+```
+ansible-playbook terminate-nodes.yml
 ```
