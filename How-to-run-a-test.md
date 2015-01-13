@@ -1,6 +1,25 @@
 
 # Setup your AWS credentials
-TODO
+
+* contact sven@ethdev.com to get credentials.
+* put your credentials in `~/.boto`, it should look like
+```
+[Credentials]
+aws_access_key_id = abcdef 
+aws_secret_access_key = ghijk
+```
+
+This will give you access to AWS in us-west-1 region
+test that you have access  with a boto 
+```
+$  list_instances --region us-west-1
+```
+You'll get an access forbidden message if the credentials are wrong
+
+TODO more
+
+
+
 
 # Launch AWS instances on which the tests will run
 * Always includes: 
