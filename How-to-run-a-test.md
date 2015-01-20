@@ -25,25 +25,26 @@ You'll get an access forbidden message if credentials are wrong
 * One bootstrap node
 * x instances to host the clients
 ```
-ansible-playbook launch-ec2.yml
+ansible-playbook ec2-setup.yml
 ```
 
 # provision instances
-defines environment for client nodes, starts a bootstrapping node, starts elastic search server 
+defines and starts starts elastic search server, starts a bootstrapping node, provsions regular clients, starts each client in mining mode 
 
 ```
-ansible-playbook setup.yml
-ansible-playbook boot.yml
-ansible-playbook elarch.yml
+ansible-playbook elarch-setup.yml
+ansible-playbook client-setup-bootstrap.yml
+ansible-playbook client-setup.yml
+ansible-playbook client-init.yml
 ```
 
-you'll later need the IP printed from elarch.yml
+you'll later need the IP printed from ansible-playbook elarch-setup.yml
 
 
 
-# run the basic scenario
+# run a scenario
 ```
-ansible-playbook scenario.yml
+TODO heiko
 ```
 
 # evaluate result on elastic search server
@@ -52,9 +53,9 @@ http://[IP from elarch.yml output]
 # shutdown all AWS instances
 * will destroy all instances
 ```
-ansible-playbook terminate-ec2-all.yml
+ansible-playbook ec2-terminate-all.yml
 ```
-* only reset clients, not the logging server
+* only terminate clients, not the logging server
 ```
-ansible-playbook terminate-nodes.yml
+ansible-playbook ec2-terminate-nodes.yml
 ```
