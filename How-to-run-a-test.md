@@ -29,26 +29,31 @@ ansible-playbook ec2-setup.yml
 ```
 
 # provision instances
-defines and starts starts elastic search server, starts a bootstrapping node, provsions regular clients, starts each client in mining mode 
+defines and starts starts elastic search server, starts a bootstrapping node, provsions regular clients.
 
 ```
 ansible-playbook elarch-setup.yml
 ansible-playbook client-setup-bootstrap.yml
 ansible-playbook client-setup.yml
-ansible-playbook client-init.yml
 ```
 
-you'll later need the IP printed from ansible-playbook elarch-setup.yml
+you'll later need the IP printed from `ansible-playbook elarch-setup.yml`.
 
 
 
 # run a scenario
+
+start a demo scenario via Ansible (all clients just mining)
 ```
-TODO heiko
+ansible-playbook client-init.yml
 ```
+Real sceanarios done via python. TODO heiko
+
 
 # evaluate result on elastic search server
-http://[IP from elarch.yml output]
+http://[IP from elarch-setup.yml output]
+
+TOOO heiko evaluation script
 
 # shutdown all AWS instances
 * will destroy all instances
