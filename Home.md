@@ -1,18 +1,16 @@
 Welcome to the system-testing wiki!
 
-_Ask to be added to the skype channel DEV System Testing_
+_Ask to be added to the skype channel DEV Network Intelligence_
 
-### Current Milestone
-  * Implementation of the prototype https://github.com/ethereum/system-testing/issues?q=is%3Aissue+milestone%3Aprototype+
 
-### Progress, current tasks
+### Progress, current milestone, current tasks
  * https://waffle.io/ethereum/system-testing
 
 
 # Planned client participation
-* demo will be done with pyethereum
+* demo will be done with pyethereum - done
+* go as soon as https://github.com/ethereum/go-ethereum/issues/222 is resolved - in progress
 * cpp as soon as https://github.com/ethereum/cpp-ethereum/issues/705 is resolved
-* go as soon as https://github.com/ethereum/go-ethereum/issues/222 is resolved
 
 # Client Requirements:
 * start cmd w/ config file (e.g. pyeth -C config.txt)
