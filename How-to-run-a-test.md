@@ -17,43 +17,24 @@ You'll get an access forbidden message if credentials are wrong
 
 * create a text file `system-testing/ansible/system-testing.pem` with the private key from the credentials
 
-**Note: If multiple users are working on system-testing, the following commands will affect the setup of all users!**
+**Note: If multiple users are working on system-testing, they will work on the same setup, so coordinate!
  
-# Launch AWS instances on which the tests will run
-* Always includes: 
-* Main Elastic Search server
-* One bootstrap node
-* x instances to host the clients
+# Prepare servers to be used for system testing
 ```
-ansible-playbook ec2-setup.yml
+testbed-setup.sh
 ```
-
-# provision instances
-defines and starts starts elastic search server, starts a bootstrapping node, provsions regular clients.
-
-```
-ansible-playbook elarch-setup.yml
-ansible-playbook client-setup-bootstrap.yml
-ansible-playbook client-setup.yml
-```
-
-you'll later need the IP printed from `ansible-playbook elarch-setup.yml`.
-
-
+This will take about 15 minutes.
 
 # run a scenario
 
-start a demo scenario via Ansible (all clients just mining)
+start any scenario from the scenario folder, e.g.
 ```
-ansible-playbook client-init.yml
+python scenario_chain_consensus.py
 ```
-Real sceanarios done via python. TODO heiko
 
 
-# evaluate result on elastic search server
+# optionally, evaluate result on elastic search server
 http://[IP from elarch-setup.yml output]
-
-TOOO heiko evaluation script
 
 # shutdown all AWS instances
 * will destroy all instances
