@@ -27,6 +27,6 @@ _Ask to be added to the skype channel DEV Network Intelligence_
 * Structured Logging ([best practices](https://docs.google.com/a/ethdev.com/document/d/1oeW_l_YgQbR-C_7R2cKl6eYBT5N4WSMbvz0AT6hYDvA/edit?pli=1))
 
 ## Scenarios
-[List of all sceanrios, planned and done](https://github.com/ethereum/system-testing/issues?q=is%3Aissue+label%3A%22test+scenario%22)
+[List of all scenarios, planned and done](https://github.com/ethereum/system-testing/issues?q=is%3Aissue+label%3A%22test+scenario%22)
 
 [Details about scenarios](Test Scenarios)
