@@ -266,7 +266,7 @@ To get the latest definitions see/run: [logging/events.py](https://github.com/et
         }
     }, 
     {
-        "eth.newblock.chain.is_cannonical": {
+        "eth.newblock.chain.is_canonical": {
             "block_number": 0, 
             "head_hash": "hex64", 
             "level": "debug", 
@@ -279,7 +279,7 @@ To get the latest definitions see/run: [logging/events.py](https://github.com/et
         }
     }, 
     {
-        "eth.newblock.chain.not_cannonical": {
+        "eth.newblock.chain.not_canonical": {
             "block_number": 0, 
             "head_hash": "hex64", 
             "level": "debug", 
