@@ -12,7 +12,7 @@ This is the base scenario of system testing.
 
 Implemented via https://github.com/ethereum/system-testing/blob/master/scenarios/scenario_chain_consensus.py.
 
-Currently works with python client. To support other clients, they need to support at least the `eth.chain.new_head` structured log message. TODO heiko add more details
+Currently works with python client. To support other clients, they need to support the following structured logging messages.
 
 Log on new head:
 - `message="eth.chain.new_head" block_hash="block_hash_hexhash_64byte"`
@@ -20,4 +20,8 @@ Log on new head:
 Log on new tx received:
 - `message="eth.tx.new_tx" tx_hash="tx_hash_hexhash_64byte"`
 
-Note: You can use different names for the event message (these can be mapped to the canonical name). You can not choose different keys for the event attributes though. You don't need to supply a timestamp nor the the nodeid.
+Note: You can use different names for the event message (these can be mapped to the canonical name). You can not choose different keys for the event attributes though. You don't need to supply a timestamp nor the nodeid.
+
+# Further scenarios
+
+new scenarios will need additional structured log messages to be implemented.
