@@ -17,7 +17,7 @@ Each event has a set of expected named attributes. You can add more attributes b
 
 ### Event names maps
 You might want to use different event names, which align better with your modules/metaphors/whatever.
-Please add your translations to event_names_map.py
+Please add your translations to [logging/event_names_map.py](https://github.com/ethereum/system-testing/blob/master/logging/event_names_map.py). 
 
 ### Understand
 The log database can not efficiently do joins.
