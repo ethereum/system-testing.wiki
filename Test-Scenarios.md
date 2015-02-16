@@ -6,7 +6,13 @@ More detailed infos about test scenarios. (for reference)
 
 This is the base scenario of system testing.
 
-Client types: Go, C++, Python
+Client Types: Go, C++, Python
+
+    Results: 
+    Go [not tested]
+    C++ [not tested]
+    Python [not tested]
+
 
 ## Theoretical Scenario
 
