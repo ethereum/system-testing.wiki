@@ -11,8 +11,8 @@ This is the base scenario of system testing.
 v1
 
 * A clean environment is created, where no previous blockchain exists. 
-* A Python bootstrap node is deployed. 
-* Afterwards 5 Python clients are started simultaneously, connecting to bootstrap node.
+* A Go bootstrap node is deployed. 
+* Afterwards 5 Go clients are started simultaneously, connecting to bootstrap node.
 * wait for 3 minutes
 * evaluate that
   * each client is started
@@ -21,7 +21,7 @@ v1
   * a client is not connected to itself
 
 v2
-* same as above, but launch 200 Python clients.
+* same as above, but launch 200 Go clients.
 * wait for 10 minutes
 * evaluate that
   * each client is started
@@ -29,43 +29,23 @@ v2
   * each client is connected at least to xx other clients
   * a client is not connected to itself
 
-
-v3 (as soon as Go has minimal logging implemented)
-* same as v2, but only use Go implementation, both for bootstrap and clients
-* evaluate the same as v2
-
-v4 TBD - do Python and Go speak already the same protocol? Otherwise skip
-* A clean environment is created, where no previous blockchain exists. 
-* A Go bootstrap node is deployed. 
-* Afterwards 100 Go and 100 Python clients are started simultaneously, connecting to bootstrap node.
-* wait for 10 minutes
-* evaluate that
-  * each client is started
-  * each client was connected to the bootstrap node
-  * each client is connected at least to xx other clients
-  * at least 1 Go client is connected to a Python client and vice versa
-  * a client is not connected to itself
-
-v5 (as soon as cpp has minimal logging implemented)
+v3 (as soon as cpp has minimal logging implemented)
 * same as v2, but only use cpp implementation, both for bootstrap and clients
 
-v6
-* same as v4, but exchange Python for cpp
+v4 
+* A clean environment is created, where no previous blockchain exists. 
+* A Go bootstrap node is deployed. 
+* Afterwards 100 Go and 100 cpp clients are started simultaneously, connecting to bootstrap node.
+* wait for 10 minutes
+* evaluate that
+  * each client is started
+  * each client was connected to the bootstrap node
+  * each client is connected at least to xx other clients
+  * at least 1 Go client is connected to a cpp client and vice versa
+  * a client is not connected to itself
 
-v7 (when Python supports new network protocol)
-* same as v6, but add Python to the mix
-
-
-
-  
-  
-
- 
-
- 
-
-
-
+v5 (when Python supports new network protocol)
+* same as v4, but add Python to the mix
 
 
 # Basic Consensus Scenario
