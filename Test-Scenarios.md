@@ -44,12 +44,15 @@ v4
   * at least 1 Go client is connected to a cpp client and vice versa
   * a client is not connected to itself
 
-v5 (when Python supports new network protocol)
+v5 (TBD further -)
+ * the same as v4, evaluate further that
+   * only "good diconnect" events happen
+   * TBD : what is an ok disconnect? remote goes down, remote disconnects to allow for other connections. What is a bad disconnect? Protocol mismatch, handshake mismatch, ...  
+
+v6 (when Python supports new network protocol)
 * same as v4, but add Python to the mix
 
-
 # Basic Consensus Scenario
-
 
 ## Theoretical Scenario
 
