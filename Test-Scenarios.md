@@ -1,4 +1,4 @@
-More detailed infos about test scenarios.
+More detailed infos about test scenarios. (for reference)
 
 [List of all scenarios, planned and done](https://github.com/ethereum/system-testing/issues?q=is%3Aissue+label%3A%22test+scenario%22)
 
@@ -6,13 +6,15 @@ More detailed infos about test scenarios.
 
 This is the base scenario of system testing.
 
+Client types: Go, C++, Python
+
 ## Theoretical Scenario
 
 v1
 
 * A clean environment is created, where no previous blockchain exists. 
-* A Go bootstrap node is deployed. 
-* Afterwards 5 Go clients are started simultaneously, connecting to bootstrap node.
+* A bootstrap node is deployed. 
+* Afterwards 5 clients are started simultaneously, connecting to bootstrap node.
 * wait for 3 minutes
 * evaluate that
   * each client is started
@@ -50,7 +52,7 @@ necessary logging:
 
 
 v2
-* same as above, but launch 200 Go clients.
+* same as above, but launch 200 clients.
 * wait for 10 minutes
 * evaluate that
   * each client is started
@@ -63,14 +65,14 @@ v3 (as soon as cpp has minimal logging implemented)
 
 v4 
 * A clean environment is created, where no previous blockchain exists. 
-* A Go bootstrap node is deployed. 
-* Afterwards 100 Go and 100 cpp clients are started simultaneously, connecting to bootstrap node.
+* A bootstrap node is deployed. 
+* Afterwards 100 and 100 cpp clients are started simultaneously, connecting to bootstrap node.
 * wait for 10 minutes
 * evaluate that
   * each client is started
   * each client was connected to the bootstrap node
   * each client is connected at least to xx other clients
-  * at least 1 Go client is connected to a cpp client and vice versa
+  * at least 1 client is connected to a cpp client and vice versa
   * a client is not connected to itself
 
 v5 (TBD further -)
