@@ -42,337 +42,37 @@ Q: Should we also log sync events?
 
 To get the latest definitions see/run: [logging/events.py](https://github.com/ethereum/system-testing/blob/master/logging/events.py)
 ```
-[
+[2/16/15, 8:10:11 AM] Heiko Hees: [
     {
         "starting": {
-            "version_string": "", 
-            "guid": "hex128", 
-            "level": "debug", 
-            "coinbase": "hex40", 
-            "eth_version": 0, 
-            "ts": "YYYY-MM-DDTHH:MM:SS.SSSSSSZ"
-        }
-    }, 
-    {
-        "p2p.connecting": {
-            "remote_id": "hex128", 
-            "remote_endpoint": "host:port", 
-            "level": "debug", 
-            "guid": "hex128", 
-            "num_connections": 0, 
-            "ts": "YYYY-MM-DDTHH:MM:SS.SSSSSSZ"
+            "comment": "one of the first log events, before any operation is started", 
+            "client_impl": "Impl/OS/version, e.g. Go/Linux/0.8.2", 
+            "eth_version": "int, e.g. 52", 
+            "ts": "YYYY-MM-DDTHH:MM:SS.SSSSSSZ - this is optional", 
+            "level": "info"
         }
     }, 
     {
         "p2p.connected": {
-            "guid": "hex128", 
-            "num_connections": 0, 
-            "remote_id": "hex128", 
-            "ts": "YYYY-MM-DDTHH:MM:SS.SSSSSSZ", 
-            "level": "debug"
-        }
-    }, 
-    {
-        "p2p.handshaked": {
-            "remote_capabilities": [], 
-            "remote_id": "hex128", 
-            "level": "debug", 
-            "guid": "hex128", 
-            "num_connections": 0, 
-            "ts": "YYYY-MM-DDTHH:MM:SS.SSSSSSZ"
-        }
-    }, 
-    {
-        "p2p.disconnected": {
-            "guid": "hex128", 
-            "num_connections": 0, 
-            "remote_id": "hex128", 
-            "ts": "YYYY-MM-DDTHH:MM:SS.SSSSSSZ", 
-            "level": "debug"
-        }
-    }, 
-    {
-        "p2p.disconnecting": {
-            "reason": "", 
-            "remote_id": "hex128", 
-            "level": "debug", 
-            "guid": "hex128", 
-            "num_connections": 0, 
-            "ts": "YYYY-MM-DDTHH:MM:SS.SSSSSSZ"
-        }
-    }, 
-    {
-        "p2p.disconnecting.bad_handshake": {
-            "reason": "", 
-            "remote_id": "hex128", 
-            "level": "debug", 
-            "guid": "hex128", 
-            "num_connections": 0, 
-            "ts": "YYYY-MM-DDTHH:MM:SS.SSSSSSZ"
-        }
-    }, 
-    {
-        "p2p.disconnecting.bad_protocol": {
-            "reason": "", 
-            "remote_id": "hex128", 
-            "level": "debug", 
-            "guid": "hex128", 
-            "num_connections": 0, 
-            "ts": "YYYY-MM-DDTHH:MM:SS.SSSSSSZ"
-        }
-    }, 
-    {
-        "p2p.disconnecting.reputation": {
-            "reason": "", 
-            "remote_id": "hex128", 
-            "level": "debug", 
-            "guid": "hex128", 
-            "num_connections": 0, 
-            "ts": "YYYY-MM-DDTHH:MM:SS.SSSSSSZ"
-        }
-    }, 
-    {
-        "p2p.disconnecting.dht": {
-            "reason": "", 
-            "remote_id": "hex128", 
-            "level": "debug", 
-            "guid": "hex128", 
-            "num_connections": 0, 
-            "ts": "YYYY-MM-DDTHH:MM:SS.SSSSSSZ"
-        }
-    }, 
-    {
-        "p2p.eth.disconnecting.bad_block": {
-            "reason": "", 
-            "remote_id": "hex128", 
-            "level": "debug", 
-            "guid": "hex128", 
-            "num_connections": 0, 
-            "ts": "YYYY-MM-DDTHH:MM:SS.SSSSSSZ"
-        }
-    }, 
-    {
-        "p2p.eth.disconnecting.bad_tx": {
-            "reason": "", 
-            "remote_id": "hex128", 
-            "level": "debug", 
-            "guid": "hex128", 
-            "num_connections": 0, 
-            "ts": "YYYY-MM-DDTHH:MM:SS.SSSSSSZ"
-        }
-    }, 
-    {
-        "eth.newblock.mined": {
-            "block_number": 0, 
-            "head_hash": "hex64", 
-            "level": "debug", 
-            "ts": "YYYY-MM-DDTHH:MM:SS.SSSSSSZ", 
-            "block_hash": "hex64", 
-            "block_hexrlp": "hexN", 
-            "block_difficulty": 0, 
-            "guid": "hex128", 
-            "block_prev_hash": "hex64"
-        }
-    }, 
-    {
-        "eth.newblock.broadcasted": {
-            "block_number": 0, 
-            "head_hash": "hex64", 
-            "level": "debug", 
-            "ts": "YYYY-MM-DDTHH:MM:SS.SSSSSSZ", 
-            "block_hash": "hex64", 
-            "block_difficulty": 0, 
-            "guid": "hex128", 
-            "block_prev_hash": "hex64"
-        }
-    }, 
-    {
-        "eth.newblock.received": {
-            "block_number": 0, 
-            "head_hash": "hex64", 
-            "level": "debug", 
-            "remote_id": "hex128", 
-            "ts": "YYYY-MM-DDTHH:MM:SS.SSSSSSZ", 
-            "block_hash": "hex64", 
-            "block_difficulty": 0, 
-            "guid": "hex128", 
-            "block_prev_hash": "hex64"
-        }
-    }, 
-    {
-        "eth.newblock.is_known": {
-            "block_number": 0, 
-            "head_hash": "hex64", 
-            "level": "debug", 
-            "remote_id": "hex128", 
-            "ts": "YYYY-MM-DDTHH:MM:SS.SSSSSSZ", 
-            "block_hash": "hex64", 
-            "block_difficulty": 0, 
-            "guid": "hex128", 
-            "block_prev_hash": "hex64"
-        }
-    }, 
-    {
-        "eth.newblock.is_new": {
-            "block_number": 0, 
-            "head_hash": "hex64", 
-            "level": "debug", 
-            "remote_id": "hex128", 
-            "ts": "YYYY-MM-DDTHH:MM:SS.SSSSSSZ", 
-            "block_hash": "hex64", 
-            "block_difficulty": 0, 
-            "guid": "hex128", 
-            "block_prev_hash": "hex64"
-        }
-    }, 
-    {
-        "eth.newblock.missing_parent": {
-            "block_number": 0, 
-            "head_hash": "hex64", 
-            "level": "debug", 
-            "remote_id": "hex128", 
-            "ts": "YYYY-MM-DDTHH:MM:SS.SSSSSSZ", 
-            "block_hash": "hex64", 
-            "block_difficulty": 0, 
-            "guid": "hex128", 
-            "block_prev_hash": "hex64"
-        }
-    }, 
-    {
-        "eth.newblock.is_invalid": {
-            "block_number": 0, 
-            "head_hash": "hex64", 
-            "level": "debug", 
-            "remote_id": "hex128", 
-            "ts": "YYYY-MM-DDTHH:MM:SS.SSSSSSZ", 
-            "block_hash": "hex64", 
-            "reason": "", 
-            "block_difficulty": 0, 
-            "guid": "hex128", 
-            "block_prev_hash": "hex64"
-        }
-    }, 
-    {
-        "eth.newblock.chain.is_older": {
-            "block_number": 0, 
-            "head_hash": "hex64", 
-            "level": "debug", 
-            "remote_id": "hex128", 
-            "ts": "YYYY-MM-DDTHH:MM:SS.SSSSSSZ", 
-            "block_hash": "hex64", 
-            "block_difficulty": 0, 
-            "guid": "hex128", 
-            "block_prev_hash": "hex64"
-        }
-    }, 
-    {
-        "eth.newblock.chain.is_canonical": {
-            "block_number": 0, 
-            "head_hash": "hex64", 
-            "level": "debug", 
-            "remote_id": "hex128", 
-            "ts": "YYYY-MM-DDTHH:MM:SS.SSSSSSZ", 
-            "block_hash": "hex64", 
-            "block_difficulty": 0, 
-            "guid": "hex128", 
-            "block_prev_hash": "hex64"
-        }
-    }, 
-    {
-        "eth.newblock.chain.not_canonical": {
-            "block_number": 0, 
-            "head_hash": "hex64", 
-            "level": "debug", 
-            "remote_id": "hex128", 
-            "ts": "YYYY-MM-DDTHH:MM:SS.SSSSSSZ", 
-            "block_hash": "hex64", 
-            "block_difficulty": 0, 
-            "guid": "hex128", 
-            "block_prev_hash": "hex64"
-        }
-    }, 
-    {
-        "eth.newblock.chain.switched": {
-            "block_number": 0, 
-            "head_hash": "hex64", 
-            "old_head_hash": "hex64", 
-            "level": "debug", 
-            "remote_id": "hex128", 
-            "ts": "YYYY-MM-DDTHH:MM:SS.SSSSSSZ", 
-            "block_hash": "hex64", 
-            "block_difficulty": 0, 
-            "guid": "hex128", 
-            "block_prev_hash": "hex64"
-        }
-    }, 
-    {
-        "eth.tx.created": {
-            "tx_hash": "hex64", 
-            "tx_sender": "hex40", 
-            "tx_address": "hex40", 
-            "level": "debug", 
-            "ts": "YYYY-MM-DDTHH:MM:SS.SSSSSSZ", 
-            "tx_hexrlp": "hexN", 
-            "tx_nonce": 0, 
-            "guid": "hex128"
-        }
-    }, 
-    {
-        "eth.tx.received": {
-            "tx_hash": "hex64", 
-            "level": "debug", 
-            "tx_address": "hex40", 
-            "remote_id": "hex128", 
-            "ts": "YYYY-MM-DDTHH:MM:SS.SSSSSSZ", 
-            "tx_sender": "hex40", 
-            "tx_nonce": 0, 
-            "guid": "hex128"
-        }
-    }, 
-    {
-        "eth.tx.broadcasted": {
-            "tx_hash": "hex64", 
-            "tx_sender": "hex40", 
-            "guid": "hex128", 
-            "tx_nonce": 0, 
-            "level": "debug", 
-            "tx_address": "hex40", 
-            "ts": "YYYY-MM-DDTHH:MM:SS.SSSSSSZ"
-        }
-    }, 
-    {
-        "eth.tx.validated": {
-            "tx_hash": "hex64", 
-            "tx_sender": "hex40", 
-            "guid": "hex128", 
-            "tx_nonce": 0, 
-            "level": "debug", 
-            "tx_address": "hex40", 
-            "ts": "YYYY-MM-DDTHH:MM:SS.SSSSSSZ"
-        }
-    }, 
-    {
-        "eth.tx.is_invalid": {
-            "tx_hash": "hex64", 
-            "level": "debug", 
-            "tx_address": "hex40", 
-            "ts": "YYYY-MM-DDTHH:MM:SS.SSSSSSZ", 
-            "tx_sender": "hex40", 
-            "reason": "", 
-            "tx_nonce": 0, 
-            "guid": "hex128"
+            "remote_version_string": "Impl/OS/version, e.g. Go/Linux/0.8.2", 
+            "comment": "as soon as a successful connetion to another node is established", 
+            "remote_id": "hex128, e.g. 0123456789abcdef... exactly 128 digits", 
+            "remote_addr": "ipv4:port, e.g. 10.46.56.35:30303", 
+            "level": "info", 
+            "num_connections": "int, e.g. 4 - number of other nodes this client is currently connected to", 
+            "ts": "YYYY-MM-DDTHH:MM:SS.SSSSSSZ - this is optional"
         }
     }, 
     {
         "notjson": {
             "comment": "not to be implemented by clients", 
             "logging_error": "", 
-            "level": "debug", 
-            "guid": "hex128", 
-            "ts": "YYYY-MM-DDTHH:MM:SS.SSSSSSZ", 
+            "ts": "YYYY-MM-DDTHH:MM:SS.SSSSSSZ - this is optional", 
             "log_line": ""
         }
     }
 ]
+
+[2/16/15, 8:11:27 AM] Note: you don't have to log the comment. timestamp and guuid are added by the logforwarder. "notjson" will wrap any non json deserizable log lines.
 
 ```
