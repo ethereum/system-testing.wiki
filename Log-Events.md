@@ -42,7 +42,7 @@ Q: Should we also log sync events?
 
 To get the latest definitions see/run: [logging/events.py](https://github.com/ethereum/system-testing/blob/master/logging/events.py)
 ```
-[2/16/15, 8:10:11 AM] Heiko Hees: [
+[
     {
         "starting": {
             "comment": "one of the first log events, before any operation is started", 
