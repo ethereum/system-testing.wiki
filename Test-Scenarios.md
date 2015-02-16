@@ -20,6 +20,35 @@ v1
   * each client is connected to all other 4 clients
   * a client is not connected to itself
 
+necessary logging:
+
+`comment` is for internal commenting, doesn't need to be logged.
+```
+[
+    {
+        "starting": {
+            "comment": "one of the first log events, before any operation is started", 
+            "client_impl": "Impl/OS/version, e.g. Go/Linux/0.8.2", 
+            "eth_version": "int, e.g. 52", 
+            "ts": "YYYY-MM-DDTHH:MM:SS.SSSSSSZ - this is optional", 
+            "level": "info"
+        }
+    }, 
+    {
+        "p2p.connected": {
+            "remote_version_string": "Impl/OS/version, e.g. Go/Linux/0.8.2", 
+            "comment": "as soon as a successful connetion to another node is established", 
+            "remote_id": "hex128, e.g. 0123456789abcdef... exactly 128 digits", 
+            "remote_addr": "ipv4:port, e.g. 10.46.56.35:30303", 
+            "level": "info", 
+            "num_connections": "int, e.g. 4 - number of other nodes this client is currently connected to", 
+            "ts": "YYYY-MM-DDTHH:MM:SS.SSSSSSZ - this is optional"
+        }
+    }
+]
+```
+
+
 v2
 * same as above, but launch 200 Go clients.
 * wait for 10 minutes
