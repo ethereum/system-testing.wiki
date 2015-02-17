@@ -28,34 +28,7 @@ v1
   * each client is connected to all other 4 clients
   * a client is not connected to itself
 
-necessary logging:
-
-`comment` is for internal commenting, doesn't need to be logged.
-```
-[
-    {
-        "starting": {
-            "comment": "one of the first log events, before any operation is started", 
-            "client_impl": "Impl/OS/version, e.g. Go/Linux/0.8.2", 
-            "eth_version": "int, e.g. 52", 
-            "ts": "YYYY-MM-DDTHH:MM:SS.SSSSSSZ - this is optional", 
-            "level": "info"
-        }
-    }, 
-    {
-        "p2p.connected": {
-            "remote_version_string": "Impl/OS/version, e.g. Go/Linux/0.8.2", 
-            "comment": "as soon as a successful connetion to another node is established", 
-            "remote_id": "hex128, e.g. 0123456789abcdef... exactly 128 digits", 
-            "remote_addr": "ipv4:port, e.g. 10.46.56.35:30303", 
-            "level": "info", 
-            "num_connections": "int, e.g. 4 - number of other nodes this client is currently connected to", 
-            "ts": "YYYY-MM-DDTHH:MM:SS.SSSSSSZ - this is optional"
-        }
-    }
-]
-```
-
+necessary logging: see [Log Events](https://github.com/ethereum/system-testing/wiki/Log-Events)
 
 v2
 * same as above, but launch 200 clients.
@@ -101,11 +74,7 @@ Implemented via https://github.com/ethereum/system-testing/blob/master/scenarios
 
 Currently works with python client. To support other clients, they need to support the following structured logging messages.
 
-Log on new head:
-- `message="eth.chain.new_head" block_hash="block_hash_hexhash_64byte"`
-
-
-Note: You can use different names for the event message (these can be mapped to the canonical name). You can not choose different keys for the event attributes though. You don't need to supply a timestamp nor the nodeid.
+necessary logging: `eth.chain.new_head` see [Log Events](https://github.com/ethereum/system-testing/wiki/Log-Events)
 
 # Basic transaction scenario
 
@@ -128,8 +97,8 @@ implemented in https://github.com/ethereum/system-testing/blob/master/scenarios/
 
 This uses RPC to send transactions. TODO check JSON-RPC usability
 
-Log on new tx received:
-- `message="eth.tx.new_tx" tx_hash="tx_hash_hexhash_64byte"`
+Log on new tx received: `eth.tx.new_tx` see [Log Events](https://github.com/ethereum/system-testing/wiki/Log-Events)
+
 
 # Further scenarios
 new scenarios will need additional structured log messages to be implemented.
