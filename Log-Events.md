@@ -34,9 +34,6 @@ Example:
 
 ```{'message_name': {eth_version=0, version='py', coinbase='address'}}```
 
-### Question
-Q: Should we also log sync events?
-
 
 ### Definition
 
@@ -48,7 +45,7 @@ To get the latest definitions see/run: [logging/events.py](https://github.com/et
             "comment": "one of the first log events, before any operation is started", 
             "client_impl": "Impl/OS/version, e.g. Go/Linux/0.8.2", 
             "eth_version": "int, e.g. 52", 
-            "ts": "YYYY-MM-DDTHH:MM:SS.SSSSSSZ - this is optional", 
+            "ts": "YYYY-MM-DDTHH:MM:SS.SSSSSSZ", 
             "level": "info"
         }
     }, 
@@ -60,14 +57,52 @@ To get the latest definitions see/run: [logging/events.py](https://github.com/et
             "remote_addr": "ipv4:port, e.g. 10.46.56.35:30303", 
             "level": "info", 
             "num_connections": "int, e.g. 4 - number of other nodes this client is currently connected to", 
-            "ts": "YYYY-MM-DDTHH:MM:SS.SSSSSSZ - this is optional"
+            "ts": "YYYY-MM-DDTHH:MM:SS.SSSSSSZ"
+        }
+    }, 
+    {
+        "eth.miner.new_block": {
+            "comment": "as soon as the block was mined, before adding as new head", 
+            "block_hash": "hex64, e.g. 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef", 
+            "block_number": 0, 
+            "chain_head_hash": "hex64, e.g. 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef", 
+            "ts": "YYYY-MM-DDTHH:MM:SS.SSSSSSZ", 
+            "block_prev_hash": "hex64, e.g. 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+        }
+    }, 
+    {
+        "eth.chain.received.new_block": {
+            "comment": "whenever a _new_ block is received, before adding", 
+            "block_hash": "hex64, e.g. 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef", 
+            "block_number": 0, 
+            "chain_head_hash": "hex64, e.g. 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef", 
+            "remote_id": "hex128, e.g. 0123456789abcdef... exactly 128 digits", 
+            "ts": "YYYY-MM-DDTHH:MM:SS.SSSSSSZ", 
+            "block_prev_hash": "hex64, e.g. 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+        }
+    }, 
+    {
+        "eth.chain.new_head": {
+            "comment": "whenever head changes", 
+            "block_hash": "hex64, e.g. 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef", 
+            "block_number": 0, 
+            "chain_head_hash": "hex64, e.g. 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef", 
+            "ts": "YYYY-MM-DDTHH:MM:SS.SSSSSSZ", 
+            "block_prev_hash": "hex64, e.g. 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+        }
+    }, 
+    {
+        "eth.tx.received": {
+            "tx_hash": "hex64, e.g. 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef", 
+            "remote_id": "hex128, e.g. 0123456789abcdef... exactly 128 digits", 
+            "ts": "YYYY-MM-DDTHH:MM:SS.SSSSSSZ"
         }
     }, 
     {
         "notjson": {
             "comment": "not to be implemented by clients", 
             "logging_error": "", 
-            "ts": "YYYY-MM-DDTHH:MM:SS.SSSSSSZ - this is optional", 
+            "ts": "YYYY-MM-DDTHH:MM:SS.SSSSSSZ", 
             "log_line": ""
         }
     }
