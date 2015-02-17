@@ -108,6 +108,8 @@ To get the latest definitions see/run: [logging/events.py](https://github.com/et
     }
 ]
 
-[2/16/15, 8:11:27 AM] Note: you don't have to log the comment. timestamp and guuid are added by the logforwarder. "notjson" will wrap any non json deserizable log lines.
-
 ```
+
+
+Note: you don't have to log the comment. guuid is added by the logforwarder. 
+"notjson" will wrap any non json deserizable log lines.
