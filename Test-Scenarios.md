@@ -14,13 +14,13 @@ Client Types: Go, C++, Python
     Python [not tested]
 
 
-## Theoretical Scenario
+## Theoretical Scenario - Implementation plan
 
 v1
 
 * A clean environment is created, where no previous blockchain exists. 
-* A bootstrap node is deployed. 
-* Afterwards 5 clients are started simultaneously, connecting to bootstrap node.
+* A Go bootstrap node is deployed. 
+* Afterwards 5 Go clients are started simultaneously, connecting to bootstrap node.
 * wait for 3 minutes
 * evaluate that
   * each client is started
@@ -28,10 +28,11 @@ v1
   * each client is connected to all other 4 clients
   * a client is not connected to itself
 
-necessary logging: see [Log Events](https://github.com/ethereum/system-testing/wiki/Log-Events)
+necessary logging events: `starting`, `p2p.connected`
+see [Log Events](https://github.com/ethereum/system-testing/wiki/Log-Events#definition)
 
 v2
-* same as above, but launch 200 clients.
+* same as above, but launch 200 Go clients.
 * wait for 10 minutes
 * evaluate that
   * each client is started
@@ -44,15 +45,15 @@ v3 (as soon as cpp has minimal logging implemented)
 
 v4 
 * A clean environment is created, where no previous blockchain exists. 
-* A bootstrap node is deployed. 
-* Afterwards 100 and 100 cpp clients are started simultaneously, connecting to bootstrap node.
+* A Go bootstrap node is deployed. 
+* Afterwards 100 Go and 100 cpp clients are started simultaneously, connecting to bootstrap node.
 * wait for 10 minutes
 * evaluate that
   * each client is started
   * each client was connected to the bootstrap node
   * each client is connected at least to xx other clients
-  * at least 1 client is connected to a cpp client and vice versa
-  * a client is not connected to itself
+  * at least 1 Go client is connected to a cpp client and vice versa
+  * no client is not connected to itself
 
 v5 (TBD further -)
  * the same as v4, evaluate further that
@@ -74,7 +75,7 @@ Implemented via https://github.com/ethereum/system-testing/blob/master/scenarios
 
 Currently works with python client. To support other clients, they need to support the following structured logging messages.
 
-necessary logging: `eth.chain.new_head` see [Log Events](https://github.com/ethereum/system-testing/wiki/Log-Events)
+necessary logging: `eth.chain.new_head` see [Log Events](https://github.com/ethereum/system-testing/wiki/Log-Events#definition)
 
 # Basic transaction scenario
 
@@ -97,7 +98,7 @@ implemented in https://github.com/ethereum/system-testing/blob/master/scenarios/
 
 This uses RPC to send transactions. TODO check JSON-RPC usability
 
-Log on new tx received: `eth.tx.new_tx` see [Log Events](https://github.com/ethereum/system-testing/wiki/Log-Events)
+Log on new tx received: `eth.tx.new_tx` see [Log Events]https://github.com/ethereum/system-testing/wiki/Log-Events#definition)
 
 
 # Further scenarios
