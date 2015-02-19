@@ -21,7 +21,7 @@ v1
 * A clean environment is created, where no previous blockchain exists. 
 * A Go bootstrap node is deployed. 
 * Afterwards 5 Go clients are started simultaneously, connecting to bootstrap node.
-* wait for 3 minutes
+* wait for max 30 secs
 * evaluate that
   * each client is started
   * each client was connected to the bootstrap node
@@ -33,11 +33,11 @@ see [Log Events](https://github.com/ethereum/system-testing/wiki/Log-Events#defi
 
 v2
 * same as above, but launch 200 Go clients.
-* wait for 10 minutes
+* wait max 30 secs
 * evaluate that
   * each client is started
   * each client was connected to the bootstrap node
-  * each client is connected at least to xx other clients
+  * each client is connected at least to (-maxpeers) other clients
   * a client is not connected to itself
 
 v3 (as soon as cpp has minimal logging implemented)
@@ -47,7 +47,7 @@ v4
 * A clean environment is created, where no previous blockchain exists. 
 * A Go bootstrap node is deployed. 
 * Afterwards 100 Go and 100 cpp clients are started simultaneously, connecting to bootstrap node.
-* wait for 10 minutes
+* wait max 30 secs
 * evaluate that
   * each client is started
   * each client was connected to the bootstrap node
@@ -55,13 +55,11 @@ v4
   * at least 1 Go client is connected to a cpp client and vice versa
   * no client is not connected to itself
 
-v5 (TBD further -)
- * the same as v4, evaluate further that
-   * only "good diconnect" events happen
-   * TBD : what is an ok disconnect? remote goes down, remote disconnects to allow for other connections. What is a bad disconnect? Protocol mismatch, handshake mismatch, ...  
+# Well-formed network scenario (TDB, this is still unclear)
+* start 200 clients over time, 20 sec after each client
+* wait 20 secs after last client
+* every node is connected to maxpeer nodes plus each each node's connections are the optimal distance connections. 
 
-v6 (when Python supports new network protocol)
-* same as v4, but add Python to the mix
 
 # Basic Consensus Scenario
 
@@ -88,7 +86,7 @@ starts one client
     start all clients
     create tx client_0 > client_1
     send tx to one client
-    check tx propagation time < X
+    check tx propagation time < X (much smaller than blocktime)
     check consensus
 ```
 
