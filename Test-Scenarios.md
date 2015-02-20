@@ -16,7 +16,7 @@ Client Types: Go, C++, Python
 
 ## Theoretical Scenario - Implementation plan
 
-v1
+v1 - done
 
 * A clean environment is created, where no previous blockchain exists. 
 * A Go bootstrap node is deployed. 
