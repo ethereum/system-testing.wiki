@@ -9,7 +9,7 @@ This is the base scenario of system testing.
 Client Types: Go, C++, Python
 
     Results: 
-    Go [not tested]
+    Go [partially tested]
     C++ [not tested]
     Python [not tested]
 
@@ -28,7 +28,7 @@ v1 - done
   * each client is connected to all other 4 clients
   * a client is not connected to itself
 
-necessary logging events: `starting`, `p2p.connected`
+necessary logging events: `starting`, `p2p.connected`, `p2p.disconnected`
 see [Log Events](https://github.com/ethereum/system-testing/wiki/Log-Events#definition)
 
 v2 - done
@@ -55,10 +55,12 @@ v4
   * at least 1 Go client is connected to a cpp client and vice versa
   * no client is not connected to itself
 
-# Well-formed network scenario (TDB, this is still unclear)
+# Well-formed network scenario (TDB, not yet finalized)
 * start 200 clients over time, 20 sec after each client
 * wait 20 secs after last client
 * every node is connected to maxpeer nodes plus each each node's connections are the optimal distance connections. 
+
+
 
 
 # Basic Consensus Scenario
