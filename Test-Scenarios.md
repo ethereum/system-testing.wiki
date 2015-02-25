@@ -31,7 +31,7 @@ v1 - done
 necessary logging events: `starting`, `p2p.connected`
 see [Log Events](https://github.com/ethereum/system-testing/wiki/Log-Events#definition)
 
-v2
+v2 - done
 * same as above, but launch 200 Go clients.
 * wait max 30 secs
 * evaluate that
