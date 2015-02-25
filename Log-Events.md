@@ -51,11 +51,20 @@ To get the latest definitions see/run: [logging/events.py](https://github.com/et
     {
         "p2p.connected": {
             "remote_version_string": "Impl/OS/version, e.g. Go/Linux/0.8.2", 
-            "comment": "as soon as a successful connetion to another node is established", 
+            "comment": "as soon as a successful connection to another node is established", 
             "remote_addr": "ipv4:port, e.g. 10.46.56.35:30303", 
             "remote_id": "hex128, e.g. 0123456789abcdef... exactly 128 digits", 
             "num_connections": "int, e.g. 4 - number of other nodes this client is currently connected to", 
             "ts": "YYYY-MM-DDTHH:MM:SS.SSSSSSZ"
+        }
+    }, 
+    {
+        "p2p.disconnected": {
+            "comment": "as soon as a disconnection from another node happened", 
+            "remote_id": "hex128, e.g. 0123456789abcdef... exactly 128 digits", 
+            "num_connections": "int, e.g. 4 - number of other nodes this client is currently connected to", 
+            "ts": "YYYY-MM-DDTHH:MM:SS.SSSSSSZ", 
+            "remote_addr": "ipv4:port, e.g. 10.46.56.35:30303"
         }
     }, 
     {
