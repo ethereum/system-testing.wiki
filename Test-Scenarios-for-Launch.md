@@ -1,5 +1,5 @@
 
-### Scenario
+### Scenario Documentation
 * Test Function(s) - describes what is executed. Example: randomChurn(n, t)
 * Parameters
  * Example: randomChurn:n = node count, randomChurn:t = period of time
@@ -15,6 +15,7 @@ If an existing scenario has been created as an issue please note the issue numbe
 * [needed now] tests must be deployed across multiple regions (remove pinning instance launches to single region)
 * [needed now] support for C++
 * [needed next week] ability to launch thousands of nodes (multiple nodes per instance is fine)
+* [medium priority] document scenarios
 * [lowest priority] instances deployed behind NAT
 
 ### Scenarios
