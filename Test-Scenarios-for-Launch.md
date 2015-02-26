@@ -25,7 +25,7 @@ If an existing scenario has been created as an issue please note the issue numbe
 * test with "close nodes" strategy
 * test with proposed connection strategy
 * test with n/2 = random, n/2 = close strategy
-* networkSplit([[nodeLeft,nodeRight],[...]])
+* networkSplit(\[\[nodeLeft,nodeRight\],\[...\]\])
  * kill connection between sets of nodes passed to function
 * churn(x, y)
  * continuously quit x random nodes over y seconds
