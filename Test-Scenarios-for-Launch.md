@@ -2,7 +2,8 @@
 Tests are performed for Go, C++, and any other client which has interop w/current poc9 builds
 
 Infrastructure requirements not currently available:
-* tests must be deployed across multiple regions (remove pinning instance launches to single region)
+* [needed now] tests must be deployed across multiple regions (remove pinning instance launches to single region)
+* [needed next week] ability to launch thousands of nodes (multiple nodes per instance is fine)
 * [lowest priority] instances deployed behind NAT
 
 Scenarios:
