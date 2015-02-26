@@ -1,7 +1,8 @@
 
 ### Scenario
 * Test Function(s) - describes what is executed. Example: randomChurn(n, t)
-* Parameters - Example: n = randomChurn:n = node count, t = randomChurn:n = period of time
+* Parameters
+ * Example: randomChurn:n = node count, randomChurn:t = period of time
 * Configurations - Set of test parameters: \[\[5, 60\], \[25, 30\]\]
 * Output - Expected output of test
 * Assertions - Expected outcome of test
