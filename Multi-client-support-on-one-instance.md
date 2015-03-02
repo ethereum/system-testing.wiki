@@ -3,19 +3,15 @@
 One AWS instance should host multiple clients and multiple client implementations
 
 AWS Instance naming:
-host-wwww, wwww from 00000 - 99999 -> up to 10000 hosts
+host-<hostnr>, from 00000 - 99999 -> up to 10000 hosts
 
 Each host can host up to 1000 clients of the same implementation
 
-client name
-client-<client_implementation>-<client_number>
-examples:
-client-python-001
+client naming:
+client-<client_implementation>-<clientnr>
 
 An individual client can then be addressed something like:
-host[05464].client[go][365]. What about the node_id? How is this mapped?
-
-To be tested: store dict variables in inventory
+host-05464-client-go-365.
 
 Port mapping:
 
@@ -27,4 +23,9 @@ Port mapping:
 * 21000 + yyy -> json-rpc port of cpp client
 * 22000 + yyy -> json-rpc port of python client
  
-
+Steps:
+Ansible playbook addressing multiple clients per hosts
+change logic to generate node id
+refactor python controller semantic, as a host is then != a client
+refactor scenarios to use the new semantic.
+ 
