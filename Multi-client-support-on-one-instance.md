@@ -25,6 +25,7 @@ Port mapping:
  
 Steps:
 * Ansible playbook addressing multiple clients per hosts
+* setup a process manager to handle docker logs (ansible does support this only for single commands)
 * change logic to generate node id
 * refactor python controller semantic,now a host != a client
 * refactor scenarios to use the new semantic.
