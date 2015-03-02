@@ -48,7 +48,7 @@ http://[IP from elarch-setup.yml output]
 # reset state, so that a new scenario can be run
 reset all clients to their clean state
 ```
-ansible-playbook client-reset-debug.yml
+ansible-playbook client-reset.yml
 ```
 
 reset all stored logs from the elastic search server
