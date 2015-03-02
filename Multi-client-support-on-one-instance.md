@@ -3,12 +3,12 @@
 One AWS instance should host multiple clients and multiple client implementations
 
 AWS Instance naming:
-host-<hostnr>, from 00000 - 99999 -> up to 10000 hosts
+host-{hostnr}, from 00000 - 99999 -> up to 10000 hosts
 
 Each host can host up to 1000 clients of the same implementation
 
 client naming:
-client-<client_implementation>-<clientnr>
+client-{client_implementation}-{clientnr}
 
 An individual client can then be addressed something like:
 host-05464-client-go-365.
@@ -26,6 +26,6 @@ Port mapping:
 Steps:
 * Ansible playbook addressing multiple clients per hosts
 * change logic to generate node id
-* refactor python controller semantic, as a host is then != a client
+* refactor python controller semantic,now a host != a client
 * refactor scenarios to use the new semantic.
  
