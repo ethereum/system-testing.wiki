@@ -24,8 +24,8 @@ Port mapping:
 * 22000 + yyy -> json-rpc port of python client
  
 Steps:
-Ansible playbook addressing multiple clients per hosts
-change logic to generate node id
-refactor python controller semantic, as a host is then != a client
-refactor scenarios to use the new semantic.
+* Ansible playbook addressing multiple clients per hosts
+* change logic to generate node id
+* refactor python controller semantic, as a host is then != a client
+* refactor scenarios to use the new semantic.
  
