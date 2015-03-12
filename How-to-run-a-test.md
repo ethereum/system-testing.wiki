@@ -31,10 +31,16 @@ This will take about 15 minutes.
 
 start any scenario from the scenario folder, e.g.
 ```
-python scenario_p2p_connect.py
+py.test scenario_p2p_connect.py
 ```
 
 It will tell if tests have passed.
+
+To re-run the test analysis, without the actual simulation
+```
+py.test --norun scenario_p2p_connect.py
+```
+
 
 To visualize the network topology, run
 ```
@@ -42,8 +48,9 @@ python analyze_network.py
 ```
 
 # optionally, evaluate result on elastic search server
-http://[IP from elarch-setup.yml output]
-
+```
+./kibana.py
+```
 
 # reset state, so that a new scenario can be run
 reset all clients to their clean state
@@ -56,8 +63,10 @@ reset all stored logs from the elastic search server
 ansible-playbook elarch-reset.yml
 ```
 
-run a new scenario afterwards
-
+reset and restart bootnodes
+```
+ansible-playbook client-reset-bootstrap.yml && ansible-playbook client-start-bootstrap.yml
+```
 
 
 # shutdown all AWS instances
