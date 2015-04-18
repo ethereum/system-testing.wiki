@@ -1,6 +1,6 @@
 # Setup your AWS credentials
 
-* you need an AWS account or use the shared AWS account system testing. Credentials for that to be found in LastPass 
+* you need an AWS account
 * put your credentials in `~/.boto`, it should look like
 ```
 [Credentials]
@@ -22,10 +22,29 @@ You'll get an access forbidden message if credentials are wrong
 # Prepare servers to be used for system testing
 Define the number of AWS instances you want to use in `system-testing/ansible/group_vars/all`
 
+## prepare initial hosts for testing
 ```
-testbed-setup.sh
+testbed-setup.sh <region>
 ```
-This will take about 15 minutes.
+This will take about 15-20 minutes.
+
+
+## save this setup for later, so that new setups are done faster
+```
+ansible-playbook ec2-save.yml --extra-vars "ec2_region=<your region"
+```
+this needs to be done only once for each region
+
+## next time, prepare hosts faster this way:
+```
+testbed-setup-from-save.sh <region>
+```
+
+to update clients to the latest version:
+```
+ansible-playbook client-reset && ansible-playbook client-update.yml
+```
+
 
 # run a scenario
 
@@ -34,20 +53,18 @@ start any scenario from the scenario folder, e.g.
 py.test scenario_p2p_connect.py
 ```
 
-It will tell if tests have passed.
+It will tell if tests have passed, and details about each client
 
-To re-run the test analysis, without the actual simulation
+To re-run the test analysis only, without actually running clients again 
 ```
 py.test --norun scenario_p2p_connect.py
 ```
-
 
 To visualize the network topology, run
 ```
 python analyze_network.py
 ```
-
-# optionally, evaluate result on elastic search server
+optionally, evaluate result on elastic search server
 ```
 ./kibana.py
 ```
