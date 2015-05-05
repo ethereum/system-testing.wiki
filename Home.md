@@ -3,10 +3,10 @@ Welcome to the system-testing wiki!
 _Ask to be added to the skype channel DEV Network Intelligence_
 
 ## Overview
-* testing of ethereum-clients on dedicated machines
+* testing of ethereum clients on dedicated machines
 * clients are deployed on AWS instances. Each instance hosts one client.
 * clients are deployed in Docker containers
-* automatic deployment is done via Ansible 
+* automatic deployment is done via docker-machine and Fabric tasks 
 * bootstrapping nodes are deployed to connect clients
 * logs of all clients are centrally stored on an Elastic Search server
 * scenarios are scripted and evaluated in Python
