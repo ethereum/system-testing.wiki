@@ -1,97 +1,62 @@
-# Setup your AWS credentials
+## Setup your AWS credentials
 
-* you need an AWS account
-* put your credentials in `~/.boto`, it should look like
+* AWS account required
+* Put your credentials in `~/.boto`, it should look like
 ```
 [Credentials]
-aws_access_key_id = abcdef 
-aws_secret_access_key = ghijk
+aws_access_key_id = <ACCESS_KEY_ID>
+aws_secret_access_key = <SECRET_ACCESS_KEY>
 ```
-also see [boto config](http://boto.readthedocs.org/en/latest/boto_config_tut.html). This will give you access to AWS in us-west-1 region
+Also see [boto config](http://boto.readthedocs.org/en/latest/boto_config_tut.html). This will give access to your AWS account.
 
-* test that you have access  with a boto command
+* Test that you have access with a boto command:
 ```
 $  list_instances --region us-west-1
 ```
-You'll get an access forbidden message if credentials are wrong
+You'll get an access forbidden message if credentials are wrong.
 
-* create a text file `system-testing/ansible/system-testing.pem` with the private key from the credentials
+**Note: If multiple users are working on system-testing, they will work on the same setup, so coordinate! _Fix planned for 0.2.1_**
 
-**Note: If multiple users are working on system-testing, they will work on the same setup, so coordinate!
- 
-# Prepare servers to be used for system testing
-Define the number of AWS instances you want to use in `system-testing/ansible/group_vars/all`
+## Security Groups
+`docker-machine` creates a security group of the same name for itself, which will also be used for the client instances themselves. It only adds the ports it needs, `22` and `2376` (Docker Remote API), so if you are setting this up in your own account or a new region, make sure you add at least `30303` (TCP and UDP) and optionally `8545` if you plan to run transaction tests.
 
-## prepare initial hosts for testing
+For ElasticSearch, create a security group called `elasticsearch` and open these ports: `22`, `443`, `2376`, `5000` and `9200`. **TODO: Fix having to open 9200**
+
+## Install the `testing` tool
+Follow instructions from the [readme](https://github.com/ethereum/system-testing). See also the complete [usage options](https://github.com/ethereum/system-testing#usage).
+
+## Run a scenario
+
 ```
-testbed-setup.sh <region>
-```
-This will take about 15-20 minutes.
-
-
-## save this setup for later, so that new setups are done faster
-```
-ansible-playbook ec2-save.yml --extra-vars "ec2_region=<your region"
-```
-this needs to be done only once for each region
-
-## next time, prepare hosts faster this way:
-```
-testbed-setup-from-save.sh <region>
+testing --scenario p2p_connect
 ```
 
-to update clients to the latest version:
-```
-ansible-playbook client-reset && ansible-playbook client-update.yml
-```
+It will tell if tests have passed, and details about each client.
 
+To visualize the network topology, run:
+```
+python testing/analyze_network.py
+```
+(TODO: needs fixing)
 
-# run a scenario
-
-start any scenario from the scenario folder, e.g.
-```
-py.test scenario_p2p_connect.py
-```
-
-It will tell if tests have passed, and details about each client
-
-To re-run the test analysis only, without actually running clients again 
-```
-py.test --norun scenario_p2p_connect.py
-```
-
-To visualize the network topology, run
-```
-python analyze_network.py
-```
-optionally, evaluate result on elastic search server
+Optionally, evaluate results on the ElasticSearch instance
 ```
 ./kibana.py
 ```
+(does not work when running in a container, simply open the ElasticSearch instance's IP at `https://<INSTANCE_IP>` in your favorite browser)
 
-# reset state, so that a new scenario can be run
-reset all clients to their clean state
+### Cleaning up
+#### Stopping clients
 ```
-ansible-playbook client-reset.yml
-```
-
-reset all stored logs from the elastic search server
-```
-ansible-playbook elarch-reset.yml
+testing stop [nodename]
 ```
 
-reset and restart bootnodes
+#### Removing client instances
 ```
-ansible-playbook client-reset-bootstrap.yml && ansible-playbook client-start-bootstrap.yml
+testing rm [nodename]
 ```
 
-
-# shutdown all AWS instances
-* will destroy all instances
+#### Removing all instances
 ```
-ansible-playbook ec2-terminate-all.yml
-```
-* only terminate clients, not the logging server
-```
-ansible-playbook ec2-terminate-nodes.yml
+testing cleanup
 ```
